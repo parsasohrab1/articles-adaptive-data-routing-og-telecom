@@ -1,0 +1,19 @@
+{
+  "id": "adaptive-routing-og-telecom-comcom-resub",
+  "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+  "host": "Computer Communications",
+  "portal": "https://www.editorialmanager.com/comcom/",
+  "guide": "https://www.sciencedirect.com/journal/computer-communications/publish/guide-for-authors",
+  "ms": "COMCOM-Adaptive-Routing-OG-Telecom-manuscript.docx",
+  "pdf": "COMCOM-Adaptive-Routing-OG-Telecom-manuscript.pdf",
+  "status": "pack_ready",
+  "author": "Mohammad Parsa Sohrabi",
+  "email": "oil.ms.sohrabi@gmail.com",
+  "affiliation": "Petro Pala Toos, Tehran, Iran (personal capacity)",
+  "oa_track": "subscription_SUB-0_no_APC",
+  "prior_reject": "NETJOURNAL-D-26-02676 Nuclear Engineering and Technology",
+  "related_under_review": "GEOEN47946 design-study track (separate)",
+  "maturity_level": 5,
+  "product_repo_path": "product/",
+  "updated": "2026-12-15 Asia/Tehran"
+}

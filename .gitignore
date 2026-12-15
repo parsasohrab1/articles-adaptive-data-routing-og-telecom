@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+product/results/figures/fig3_critical_delay.*
+docs/articles/adaptive-routing-og-telecom/برای-ثبت/_manuscript_body.md
+*.egg-info/
+.venv/

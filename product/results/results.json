@@ -1,0 +1,356 @@
+{
+  "maturity_level": 5,
+  "product": "adaptive-multi-criteria-og-telecom-routing",
+  "data_sources": {
+    "topologies": "Internet Topology Zoo GraphML (Knight et al., IEEE JSAC 2011)",
+    "link_models": "IEEE/IEC Ethernet, 3GPP 5G IIoT, ITU-R GEO, LEO measurement literature",
+    "traffic_classes": "Critical vs non-critical industrial streams (SCADA/control vs telemetry)"
+  },
+  "experiment": {
+    "topologies": [
+      "Abilene",
+      "Geant2012",
+      "AttMpls",
+      "Cesnet200511",
+      "Dfn",
+      "Internode",
+      "Iris"
+    ],
+    "policies": [
+      "shortest_path",
+      "ecmp",
+      "single_delay",
+      "single_cost",
+      "single_reliability",
+      "ahp",
+      "topsis",
+      "fuzzy_ahp"
+    ],
+    "n_seeds": 20,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "n_flows_per_run": 60,
+    "n_runs": 1120
+  },
+  "summary": {
+    "by_policy": {
+      "ahp": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8766666666666668,
+        "delivery_all_std": 0.13734667346910726,
+        "delivery_crit_mean": 0.8737940057638559,
+        "delivery_crit_std": 0.15177593057232053,
+        "delay_crit_mean": 325.555763915866,
+        "delay_crit_std": 152.08791160920336,
+        "cost_non_mean": 18.65634103807958,
+        "cost_non_std": 3.2056808783031094,
+        "cost_all_mean": 19.607247063988762,
+        "failover_crit_mean": 25.228089081507235,
+        "utility_all_mean": 0.5645652360648703,
+        "utility_crit_mean": 0.6325219942501494,
+        "utility_non_mean": 0.5275139098118284
+      },
+      "ecmp": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.837857142857143,
+        "delivery_all_std": 0.13415280037886587,
+        "delivery_crit_mean": 0.7683116865096079,
+        "delivery_crit_std": 0.1590309236946092,
+        "delay_crit_mean": 375.1949897816626,
+        "delay_crit_std": 128.84057236287327,
+        "cost_non_mean": 18.31662782306831,
+        "cost_non_std": 3.4783521260845496,
+        "cost_all_mean": 18.2325409415018,
+        "failover_crit_mean": 616.797021138757,
+        "utility_all_mean": 0.5616122951834498,
+        "utility_crit_mean": 0.6190536417416894,
+        "utility_non_mean": 0.5287970464739472
+      },
+      "fuzzy_ahp": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.876904761904762,
+        "delivery_all_std": 0.1375180493100234,
+        "delivery_crit_mean": 0.8694382428639233,
+        "delivery_crit_std": 0.15213725847920345,
+        "delay_crit_mean": 324.1422347187911,
+        "delay_crit_std": 149.85743090450862,
+        "cost_non_mean": 18.78652043151829,
+        "cost_non_std": 3.1392686874719655,
+        "cost_all_mean": 19.73065041516699,
+        "failover_crit_mean": 25.266171926028033,
+        "utility_all_mean": 0.564003539173798,
+        "utility_crit_mean": 0.6297293473909359,
+        "utility_non_mean": 0.5283999276291199
+      },
+      "shortest_path": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8485714285714286,
+        "delivery_all_std": 0.1398223966861204,
+        "delivery_crit_mean": 0.7942937815878451,
+        "delivery_crit_std": 0.15846549926446865,
+        "delay_crit_mean": 318.4870500795021,
+        "delay_crit_std": 145.14887079680398,
+        "cost_non_mean": 21.972244352102326,
+        "cost_non_std": 4.325493219801194,
+        "cost_all_mean": 22.035632874078065,
+        "failover_crit_mean": 605.7612562884608,
+        "utility_all_mean": 0.5554873002347691,
+        "utility_crit_mean": 0.6346174423061975,
+        "utility_non_mean": 0.5135422653298188
+      },
+      "single_cost": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8242857142857143,
+        "delivery_all_std": 0.13264768896130943,
+        "delivery_crit_mean": 0.7530250625855329,
+        "delivery_crit_std": 0.14979850615274903,
+        "delay_crit_mean": 460.05000803080816,
+        "delay_crit_std": 152.17503802637458,
+        "cost_non_mean": 16.658301380749613,
+        "cost_non_std": 3.9711175088347415,
+        "cost_all_mean": 16.676199995555745,
+        "failover_crit_mean": 606.192567082441,
+        "utility_all_mean": 0.5548706301140054,
+        "utility_crit_mean": 0.6011638154295864,
+        "utility_non_mean": 0.5291162375243693
+      },
+      "single_delay": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8485714285714286,
+        "delivery_all_std": 0.1398223966861204,
+        "delivery_crit_mean": 0.7942937815878451,
+        "delivery_crit_std": 0.15846549926446865,
+        "delay_crit_mean": 318.4870500795021,
+        "delay_crit_std": 145.14887079680398,
+        "cost_non_mean": 21.972244352102326,
+        "cost_non_std": 4.325493219801194,
+        "cost_all_mean": 22.035632874078065,
+        "failover_crit_mean": 605.7612562884608,
+        "utility_all_mean": 0.5554873002347691,
+        "utility_crit_mean": 0.6346174423061975,
+        "utility_non_mean": 0.5135422653298188
+      },
+      "single_reliability": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8529761904761906,
+        "delivery_all_std": 0.13776025957175603,
+        "delivery_crit_mean": 0.7994529788561627,
+        "delivery_crit_std": 0.16079544489088463,
+        "delay_crit_mean": 325.9281043217054,
+        "delay_crit_std": 142.8050196520985,
+        "cost_non_mean": 21.849759356999176,
+        "cost_non_std": 4.000678558895151,
+        "cost_all_mean": 21.92900096660357,
+        "failover_crit_mean": 593.4705944197036,
+        "utility_all_mean": 0.555150038007216,
+        "utility_crit_mean": 0.6323623235694013,
+        "utility_non_mean": 0.513342298393357
+      },
+      "topsis": {
+        "n_runs": 140,
+        "delivery_all_mean": 0.8758333333333334,
+        "delivery_all_std": 0.1350951495814992,
+        "delivery_crit_mean": 0.8840079035503651,
+        "delivery_crit_std": 0.1502114625723959,
+        "delay_crit_mean": 320.86750020932186,
+        "delay_crit_std": 144.51170173778712,
+        "cost_non_mean": 17.653766276603502,
+        "cost_non_std": 3.323180738046258,
+        "cost_all_mean": 18.783791487655606,
+        "failover_crit_mean": 25.205985290310295,
+        "utility_all_mean": 0.5652555945529832,
+        "utility_crit_mean": 0.6370638789849218,
+        "utility_non_mean": 0.5262736343407058
+      }
+    },
+    "pairwise_vs_shortest_path": {
+      "ecmp": {
+        "wilcoxon_delivery_crit_stat": 3323.0,
+        "wilcoxon_delivery_crit_p": 0.9987170303750068,
+        "mean_delta_delivery_crit": -0.025982095078237216,
+        "wilcoxon_cost_non_lower_stat": 9225.0,
+        "wilcoxon_cost_non_lower_p": 2.258500108196829e-19,
+        "mean_delta_cost_non": -3.655616529034015,
+        "wilcoxon_utility_all_stat": 7454.0,
+        "wilcoxon_utility_all_p": 8.041560149892159e-08,
+        "mean_delta_utility_all": 0.006124994948680822,
+        "mean_failover_crit_ms": 616.797021138757,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "single_delay": {
+        "wilcoxon_delivery_crit_stat": null,
+        "wilcoxon_delivery_crit_p": null,
+        "mean_delta_delivery_crit": 0.0,
+        "wilcoxon_cost_non_lower_stat": null,
+        "wilcoxon_cost_non_lower_p": null,
+        "mean_delta_cost_non": 0.0,
+        "wilcoxon_utility_all_stat": null,
+        "wilcoxon_utility_all_p": null,
+        "mean_delta_utility_all": 0.0,
+        "mean_failover_crit_ms": 605.7612562884608,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "single_cost": {
+        "wilcoxon_delivery_crit_stat": 2705.5,
+        "wilcoxon_delivery_crit_p": 0.9999955409200048,
+        "mean_delta_delivery_crit": -0.04126871900231217,
+        "wilcoxon_cost_non_lower_stat": 9497.0,
+        "wilcoxon_cost_non_lower_p": 1.1629566164096631e-21,
+        "mean_delta_cost_non": -5.3139429713527155,
+        "wilcoxon_utility_all_stat": 4931.0,
+        "wilcoxon_utility_all_p": 0.5033192803356842,
+        "mean_delta_utility_all": -0.0006166701207635322,
+        "mean_failover_crit_ms": 606.192567082441,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "single_reliability": {
+        "wilcoxon_delivery_crit_stat": 3722.0,
+        "wilcoxon_delivery_crit_p": 0.10441602186517829,
+        "mean_delta_delivery_crit": 0.005159197268317581,
+        "wilcoxon_cost_non_lower_stat": 5239.0,
+        "wilcoxon_cost_non_lower_p": 0.10346846606855015,
+        "mean_delta_cost_non": -0.12248499510315201,
+        "wilcoxon_utility_all_stat": 4866.0,
+        "wilcoxon_utility_all_p": 0.3821959155447413,
+        "mean_delta_utility_all": -0.0003372622275529952,
+        "mean_failover_crit_ms": 593.4705944197036,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "ahp": {
+        "wilcoxon_delivery_crit_stat": 8229.5,
+        "wilcoxon_delivery_crit_p": 4.315016928808512e-15,
+        "mean_delta_delivery_crit": 0.07950022417601088,
+        "wilcoxon_cost_non_lower_stat": 8919.0,
+        "wilcoxon_cost_non_lower_p": 5.806214584448208e-17,
+        "mean_delta_cost_non": -3.315903314022744,
+        "wilcoxon_utility_all_stat": 7743.0,
+        "wilcoxon_utility_all_p": 2.5967707565699297e-09,
+        "mean_delta_utility_all": 0.009077935830101198,
+        "mean_failover_crit_ms": 25.228089081507235,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "topsis": {
+        "wilcoxon_delivery_crit_stat": 8551.5,
+        "wilcoxon_delivery_crit_p": 1.366692497994152e-17,
+        "mean_delta_delivery_crit": 0.08971412196251993,
+        "wilcoxon_cost_non_lower_stat": 9330.0,
+        "wilcoxon_cost_non_lower_p": 3.0674520548638594e-20,
+        "mean_delta_cost_non": -4.318478075498826,
+        "wilcoxon_utility_all_stat": 7838.0,
+        "wilcoxon_utility_all_p": 7.779781042778538e-10,
+        "mean_delta_utility_all": 0.009768294318214193,
+        "mean_failover_crit_ms": 25.205985290310295,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      },
+      "fuzzy_ahp": {
+        "wilcoxon_delivery_crit_stat": 7954.0,
+        "wilcoxon_delivery_crit_p": 1.2613340865477185e-14,
+        "mean_delta_delivery_crit": 0.07514446127607835,
+        "wilcoxon_cost_non_lower_stat": 8922.0,
+        "wilcoxon_cost_non_lower_p": 5.509446979605454e-17,
+        "mean_delta_cost_non": -3.1857239205840333,
+        "wilcoxon_utility_all_stat": 7651.0,
+        "wilcoxon_utility_all_p": 8.046587678456938e-09,
+        "mean_delta_utility_all": 0.008516238939028994,
+        "mean_failover_crit_ms": 25.266171926028033,
+        "mean_failover_crit_ms_shortest_path": 605.7612562884608
+      }
+    },
+    "topologies": [
+      "Abilene",
+      "AttMpls",
+      "Cesnet200511",
+      "Dfn",
+      "Geant2012",
+      "Internode",
+      "Iris"
+    ]
+  },
+  "ablations": {
+    "no_failover": {
+      "delivery_mean": 0.8886666666666668,
+      "delivery_std": 0.07290680557294067,
+      "delay_mean": 187.61371517504773
+    },
+    "with_failover": {
+      "delivery_mean": 0.9408598098879429,
+      "delivery_std": 0.08025425869888762,
+      "delay_mean": 250.69167125967795
+    },
+    "wilcoxon_failover_helps_delivery": {
+      "stat": 399.0,
+      "p": 4.294054638534032e-05
+    }
+  },
+  "sensitivity": {
+    "degrade_frac_sweep": {
+      "0.05": {
+        "delivery_crit_mean": 0.952131971018766,
+        "delivery_crit_std": 0.059739822677950395,
+        "delay_crit_mean": 187.8752195335457,
+        "cost_non_mean": 18.073738472704843
+      },
+      "0.1": {
+        "delivery_crit_mean": 0.9437648209701985,
+        "delivery_crit_std": 0.08350492066276885,
+        "delay_crit_mean": 203.37390432521073,
+        "cost_non_mean": 17.566990450365783
+      },
+      "0.15": {
+        "delivery_crit_mean": 0.9319333371307056,
+        "delivery_crit_std": 0.07348689402980006,
+        "delay_crit_mean": 242.57138365297976,
+        "cost_non_mean": 17.462233597518736
+      },
+      "0.25": {
+        "delivery_crit_mean": 0.9379374716544928,
+        "delivery_crit_std": 0.0824879529689068,
+        "delay_crit_mean": 274.38757607867717,
+        "cost_non_mean": 17.871211405780734
+      },
+      "0.35": {
+        "delivery_crit_mean": 0.8947383889760051,
+        "delivery_crit_std": 0.10098085895329384,
+        "delay_crit_mean": 317.81771379146664,
+        "cost_non_mean": 18.42421265610631
+      }
+    },
+    "n_rows": 150
+  },
+  "key_findings": {
+    "fuzzy_ahp_critical_delivery_mean": 0.8694382428639233,
+    "shortest_path_critical_delivery_mean": 0.7942937815878451,
+    "ecmp_critical_delivery_mean": 0.7683116865096079,
+    "fuzzy_ahp_noncritical_cost_mean": 18.78652043151829,
+    "shortest_path_noncritical_cost_mean": 21.972244352102326,
+    "single_cost_noncritical_cost_mean": 16.658301380749613,
+    "fuzzy_ahp_utility_all_mean": 0.564003539173798,
+    "shortest_path_utility_all_mean": 0.5554873002347691,
+    "fuzzy_ahp_vs_sp_delivery_p": 1.2613340865477185e-14,
+    "fuzzy_ahp_vs_sp_cost_non_p": 5.509446979605454e-17,
+    "fuzzy_ahp_vs_sp_utility_p": 8.046587678456938e-09,
+    "fuzzy_ahp_mean_failover_ms": 25.266171926028033,
+    "shortest_path_mean_failover_ms": 605.7612562884608,
+    "noncritical_cost_reduction_vs_sp_pct": 14.498855326443804
+  }
+}
