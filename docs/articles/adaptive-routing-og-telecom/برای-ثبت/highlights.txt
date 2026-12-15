@@ -1,0 +1,5 @@
+• Fuzzy-AHP criticality-aware routing on Topology Zoo heterogeneous overlays
+• Critical delivery 86.9% vs 79.4% shortest-path (20 seeds, p≪0.001)
+• ≈14.5% lower non-critical path cost versus delay-shortest routing
+• Event-driven critical failover ≈25 ms versus timeout baselines
+• Reproducible maturity level 5 pipeline with released results.json
