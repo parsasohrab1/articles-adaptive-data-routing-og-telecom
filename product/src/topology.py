@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import zlib
 from pathlib import Path
 from typing import Iterable
 
@@ -65,6 +66,77 @@ def degrade_random_edges(g: nx.Graph, rng: np.random.Generator, frac: float = 0.
         cls = h[u][v].get("class", "ethernet")
         h[u][v].update(sample_edge_state(cls, rng, degraded=True))
         h[u][v]["degraded"] = True
+    return h
+
+
+def _label_edge(
+    h: nx.Graph,
+    u,
+    v,
+    cls: str,
+    srg: str,
+    rng: np.random.Generator,
+    protect_slots: int = 0,
+) -> None:
+    state = sample_edge_state(cls, rng, degraded=False)
+    state["srg"] = srg
+    # Dedicated protection slots are unusable by working or best-effort admission.
+    state["protect_slots"] = int(protect_slots)
+    h[u][v].update(state)
+
+
+def annotate_field_overlay(g: nx.Graph, rng: np.random.Generator, remote_frac: float = 0.45) -> nx.Graph:
+    """Label a Zoo graph as a dual-homed field network.
+
+    Low-degree nodes are remote pads. Plant-plant edges are industrial Ethernet
+    and fail independently. A pad with two or more edges keeps all but one on
+    cellular access that shares that pad's radio group; the remaining edge is
+    the satellite homing (LEO or GEO). One GEO beam and one LEO shell are
+    shared across pads. A minimum-delay link-disjoint backup can therefore
+    stay on the same radio group, while an SRG-disjoint backup has to use the
+    satellite homing.
+    """
+    h = g.copy()
+    nodes = list(h.nodes())
+    if len(nodes) < 2 or h.number_of_edges() == 0:
+        return h
+    degrees = dict(h.degree())
+    weights = np.array([1.0 / (degrees[n] + 0.5) for n in nodes], dtype=float)
+    weights = weights / weights.sum()
+    n_remote = int(round(remote_frac * len(nodes)))
+    n_remote = max(2, min(n_remote, len(nodes) - 1))
+    chosen = rng.choice(len(nodes), size=n_remote, replace=False, p=weights)
+    remote = {nodes[int(i)] for i in np.atleast_1d(chosen)}
+    for n in nodes:
+        h.nodes[n]["role"] = "remote" if n in remote else "plant"
+
+    eth_i = 0
+    owned: dict = {}
+    for u, v in h.edges():
+        if u not in remote and v not in remote:
+            _label_edge(h, u, v, "ethernet", f"eth-{eth_i}", rng)
+            eth_i += 1
+            continue
+        owners = [n for n in (u, v) if n in remote]
+        owner = min(owners, key=lambda n: str(n))
+        owned.setdefault(owner, []).append((u, v))
+
+    for owner, incident in owned.items():
+        incident = sorted(incident, key=lambda e: (str(e[0]), str(e[1])))
+        bucket = zlib.adler32(str(owner).encode("utf-8")) % 2
+        ran = f"ran-{bucket}"
+        if len(incident) == 1:
+            u, v = incident[0]
+            _label_edge(h, u, v, "cellular5g", ran, rng)
+            continue
+        for u, v in incident[:-1]:
+            _label_edge(h, u, v, "cellular5g", ran, rng)
+        u, v = incident[-1]
+        # One dedicated protection circuit on the pad's satellite homing.
+        if bucket == 0:
+            _label_edge(h, u, v, "leo", "leo-shell", rng, protect_slots=1)
+        else:
+            _label_edge(h, u, v, "geo", "geo-beam", rng, protect_slots=1)
     return h
 
 
