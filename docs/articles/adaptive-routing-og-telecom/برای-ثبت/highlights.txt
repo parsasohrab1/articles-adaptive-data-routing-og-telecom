@@ -1,5 +1,5 @@
-• Fuzzy-AHP criticality-aware routing on Topology Zoo heterogeneous overlays
-• Critical delivery 86.9% vs 79.4% shortest-path (20 seeds, p≪0.001)
-• ≈14.5% lower non-critical path cost versus delay-shortest routing
-• Event-driven critical failover ≈25 ms versus timeout baselines
-• Reproducible maturity level 5 pipeline with released results.json
+• SR-CAP reserves a shared-risk backup on a satellite protection slot
+• 547 of 2,119 critical hits saved, versus 413 for fuzzy AHP
+• Link-disjoint protection saves 491; the shared-risk term saves 56 more
+• Critical admission stays 85.7%; best-effort admission falls about 8 points
+• Maturity level 5 study on seven Topology Zoo graphs, 20 seeds

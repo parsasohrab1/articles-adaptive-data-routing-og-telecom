@@ -24,14 +24,22 @@ Parameters used to label edges as industrial Ethernet, cellular/5G-class, or sat
 
 Exact numeric vectors used in code are listed in `src/link_models.py` with inline citations.
 
-## Traffic / SCADA criticality model
+## Field overlay and shared risk (this study)
 
-Stream classes (critical control vs non-critical telemetry) use published industrial control / oil-field digitalisation guidance on message criticality and rates:
+`src/topology.py` (`annotate_field_overlay`) does not paint technologies independently on edges.
 
-- Critical: PLC/safety/alarm-class flows (low volume, high reliability / low latency)
-- Non-critical: bulk telemetry / historian feeds (higher volume, delay-tolerant)
+- About 45% of nodes, weighted toward low degree, are remote pads. The rest are plant nodes.
+- Plant-plant edges are industrial Ethernet. Each such edge is its own shared-risk group.
+- A pad with one incident edge is single-homed cellular. A pad with two or more edges keeps all but one on cellular access in that pad's radio group (`ran-0` or `ran-1`) and uses the remaining edge as satellite homing.
+- Even-bucket pads home on one shared LEO shell. Odd-bucket pads home on one shared GEO beam.
+- The satellite homing edge has one dedicated protection slot. Working paths and best-effort admission cannot use it. A backup selected at admission time can.
 
-Oil-field event context: Petrobras **3W** public dataset (Vargas et al.) documents real offshore well event telemetry structure; we use it only for **class mix / burstiness priors**, not as IP packet captures (3W is process sensors, not L3 traces). DOI / repo: https://github.com/petrobras/3W
+Critical fraction 0.40, about 70% of flows touch a pad, and the flow count is `clip(round(0.70 * working_slots / 3), 24, 80)`. These are modelling choices, not fitted to a result. This study does not read the Petrobras 3W files.
+
+## Traffic classes
+
+- Critical: control and safety flows. Placed before best-effort, then given a backup when the policy reserves one.
+- Non-critical: telemetry. Every policy gives these flows the minimum-cost path on residual working slots.
 
 ## What is *not* claimed
 
