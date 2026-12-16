@@ -315,7 +315,7 @@ def main():
 Springer Nature states that it complies with international sanctions. US OFAC publishing guidance says publishing activity with a person who publishes in a personal capacity, and not as an official representative of a sanctioned government, is generally within the publishing general licenses. This note is not a clearance. The author must answer any sanctions question on the Springer Nature account in personal capacity and must not proceed if the portal blocks the country or asks for a licence the author does not have.
 
 ## Status
-`pack_ready_auth_blocked` — files are built. Portal registration stops at password, 2FA, ORCID OAuth and any payment step.
+`submitted` — Snapp submission ID 72554cfd-7ccf-4ebc-8c0b-98334ea91e29, received 16 Dec 2026 about 11:35 Asia/Tehran. Technical check in progress. No Editorial Manager-style manuscript number was shown. Open Choice was not selected and no APC was paid. Preprint posting was declined.
 
 Target journal: Journal of Network and Systems Management
 Revision of: none
@@ -373,7 +373,11 @@ Simulation or synthetic labelled: yes
         "guide": "https://link.springer.com/journal/10922/submission-guidelines",
         "ms": "JNSM-SR-CAP-field-networks-manuscript.docx",
         "pdf": "JNSM-SR-CAP-field-networks-manuscript.pdf",
-        "status": "pack_ready_auth_blocked",
+        "status": "submitted",
+        "submission_id": "72554cfd-7ccf-4ebc-8c0b-98334ea91e29",
+        "submission_url": "https://submission.springernature.com/submission-details/72554cfd-7ccf-4ebc-8c0b-98334ea91e29",
+        "manuscript_number": null,
+        "manuscript_number_note": "Snapp showed a submission ID only. No journal manuscript number was on the confirmation page or in Gmail at submission.",
         "author": "Mohammad Parsa Sohrabi",
         "author_fa": "محمد پارسا سهرابی",
         "email": "oil.ms.sohrabi@gmail.com",
